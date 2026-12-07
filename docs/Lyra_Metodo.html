@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyra — Método de trabajo con IA</title>
+<style>
+:root {
+  --lyra-primario: #3D3A8C;
+  --lyra-secundario: #0F766E;
+  --lyra-primario-oscuro: #2A2866;
+  --lyra-primario-claro: #EEEEF8;
+  --lyra-secundario-claro: #E8F4F2;
+  --lyra-gris-doc: #F2F4F6;
+  --lyra-gris-suave: #F6F8FA;
+  --lyra-borde: #D9E1E6;
+  --lyra-blanco: #FFFFFF;
+  --lyra-texto: #30343B;
+  --lyra-texto-fuerte: #26313A;
+  --lyra-texto-suave: #606A72;
+  --lyra-fuente-titulo: "Aptos Display", "Calibri", "Segoe UI", sans-serif;
+  --lyra-fuente-cuerpo: "Aptos", "Calibri", "Segoe UI", sans-serif;
+  --lyra-fuente-codigo: "Consolas", "SFMono-Regular", monospace;
+  --lyra-radio: 4px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--lyra-gris-suave); color: var(--lyra-texto);
+  font-family: var(--lyra-fuente-cuerpo); font-size: 1rem; line-height: 1.5;
+}
+.hoja { max-width: 880px; margin: 0 auto; background: var(--lyra-blanco); border-left: 1px solid var(--lyra-borde); border-right: 1px solid var(--lyra-borde); }
+header.encabezado {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.5rem; border-bottom: 3px solid var(--lyra-primario);
+}
+.marca { display: flex; align-items: center; gap: .55rem; color: var(--lyra-primario); font-family: var(--lyra-fuente-titulo); font-size: 1.7rem; font-weight: 700; line-height: 1; }
+.marca svg { width: 40px; height: 40px; display: block; fill: currentColor; }
+.marca svg .estrella { fill: var(--lyra-secundario); }
+header.encabezado .lema { font-size: .83rem; color: var(--lyra-texto-suave); text-align: right; }
+.portada { background: var(--lyra-gris-suave); padding: 2rem 1.5rem 1.6rem; border-bottom: 1px solid var(--lyra-borde); }
+.portada h1 { margin: 0 0 .4rem; font-family: var(--lyra-fuente-titulo); color: var(--lyra-primario); font-size: 2rem; line-height: 1.2; }
+.portada p.bajada { margin: 0 0 1rem; font-size: 1.1rem; color: var(--lyra-texto-fuerte); max-width: 46rem; }
+.cintillo { display: flex; flex-wrap: wrap; gap: .4rem .6rem; font-size: .83rem; color: var(--lyra-texto-suave); }
+.cintillo span { background: var(--lyra-blanco); border: 1px solid var(--lyra-borde); border-radius: var(--lyra-radio); padding: .15rem .55rem; }
+main { padding: 0 1.5rem 2rem; }
+section { padding-top: 1.6rem; }
+h2 { font-family: var(--lyra-fuente-titulo); color: var(--lyra-secundario); font-size: 1.45rem; margin: 0 0 .5rem; line-height: 1.25; }
+h3 { font-family: var(--lyra-fuente-titulo); color: var(--lyra-primario-oscuro); font-size: 1.12rem; margin: 1.1rem 0 .3rem; }
+p { margin: 0 0 .7rem; }
+ul, ol { margin: 0 0 .7rem; padding-left: 1.3rem; }
+li { margin-bottom: .25rem; }
+strong { color: var(--lyra-texto-fuerte); }
+code { font-family: var(--lyra-fuente-codigo); color: var(--lyra-texto-fuerte); background: var(--lyra-gris-doc); padding: .05rem .3rem; border-radius: 3px; font-size: .92em; overflow-wrap: anywhere; }
+.tabla { overflow-x: auto; margin: .4rem 0 .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th { background: var(--lyra-primario); color: var(--lyra-blanco); font-weight: 700; text-align: left; padding: .5rem .7rem; vertical-align: top; }
+td { padding: .5rem .7rem; border-bottom: 1px solid var(--lyra-borde); vertical-align: top; }
+tbody tr:nth-child(odd) td { background: var(--lyra-gris-doc); }
+.callout { background: var(--lyra-primario-claro); border-left: 4px solid var(--lyra-primario); padding: .8rem 1rem; border-radius: var(--lyra-radio); margin: .6rem 0 .9rem; }
+.callout.verde { background: var(--lyra-secundario-claro); border-left-color: var(--lyra-secundario); }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Los tres pasos */
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: .8rem 0 1rem; padding: 0; list-style: none; }
+.pasos li { margin: 0; border: 1px solid var(--lyra-borde); border-top: 4px solid var(--lyra-primario); border-radius: var(--lyra-radio); padding: .8rem .9rem; background: var(--lyra-blanco); }
+.pasos li:nth-child(2) { border-top-color: var(--lyra-secundario); }
+.pasos li:nth-child(3) { border-top-color: var(--lyra-primario-oscuro); }
+.pasos .num { font-family: var(--lyra-fuente-titulo); font-size: .83rem; color: var(--lyra-texto-suave); letter-spacing: .04em; text-transform: uppercase; }
+.pasos .nombre { display: block; font-family: var(--lyra-fuente-titulo); font-size: 1.2rem; color: var(--lyra-texto-fuerte); font-weight: 700; margin: .1rem 0 .3rem; }
+
+/* Recorrido de un cambio */
+.recorrido { list-style: none; margin: .8rem 0 1rem; padding: 0; counter-reset: paso; }
+.recorrido li { position: relative; margin: 0; padding: .1rem 0 1rem 2.6rem; counter-increment: paso; }
+.recorrido li::before {
+  content: counter(paso); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--lyra-primario); color: var(--lyra-blanco); font-weight: 700; font-size: .95rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.recorrido li::after { content: ""; position: absolute; left: .87rem; top: 1.9rem; bottom: .1rem; width: 2px; background: var(--lyra-borde); }
+.recorrido li:last-child { padding-bottom: 0; }
+.recorrido li:last-child::after { display: none; }
+.recorrido .t { display: block; font-weight: 700; color: var(--lyra-texto-fuerte); }
+
+.sello { display: inline-block; font-weight: 700; font-size: .83rem; padding: .08rem .5rem; border-radius: var(--lyra-radio); color: var(--lyra-blanco); white-space: nowrap; }
+.sello.pasa { background: var(--lyra-secundario); }
+.sello.nopasa { background: var(--lyra-primario-oscuro); }
+.nivel { display: inline-block; min-width: 1.7rem; text-align: center; font-weight: 700; color: var(--lyra-blanco); background: var(--lyra-primario); border-radius: var(--lyra-radio); padding: .05rem .4rem; }
+.nivel.n2 { background: var(--lyra-secundario); }
+.nivel.n0 { background: var(--lyra-texto-suave); }
+
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.tarjeta { background: var(--lyra-gris-doc); border: 1px solid var(--lyra-borde); border-radius: var(--lyra-radio); padding: .8rem 1rem; }
+.tarjeta h3 { margin-top: 0; }
+.tarjeta ul { margin-bottom: 0; }
+.nota { font-size: .83rem; color: var(--lyra-texto-suave); font-style: italic; }
+
+footer.pie { border-top: 3px solid var(--lyra-secundario); padding: 1rem 1.5rem 1.4rem; font-size: .83rem; color: var(--lyra-texto-suave); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; }
+footer.pie a { color: var(--lyra-primario); }
+
+@media (max-width: 640px) {
+  header.encabezado { padding: .8rem 1rem; }
+  .marca { font-size: 1.45rem; }
+  .marca svg { width: 34px; height: 34px; }
+  .portada { padding: 1.4rem 1rem 1.2rem; }
+  .portada h1 { font-size: 1.6rem; }
+  main { padding: 0 1rem 1.5rem; }
+  .pasos, .dos { grid-template-columns: 1fr; }
+  footer.pie { padding: 1rem; }
+}
+@media print {
+  body { background: var(--lyra-blanco); }
+  .hoja { border: 0; max-width: none; }
+  section, .tarjeta, .callout, .pasos li, tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<header class="encabezado">
+  <div class="marca">
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <path d="M30 8 L22 19 L11 21 L10 36 L21 34 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="22" cy="19" r="2.4"/><circle cx="11" cy="21" r="2.4"/><circle cx="10" cy="36" r="2.4"/><circle cx="21" cy="34" r="2.4"/>
+      <circle class="estrella" cx="30" cy="8" r="4.2"/>
+    </svg>
+    <span>Lyra</span>
+  </div>
+  <div class="lema">Contrato • Revisión • Entrega</div>
+</header>
+
+<div class="portada">
+  <h1>Lyra: cómo hacemos cambios con IA</h1>
+  <p class="bajada">Método liviano para programar y configurar con inteligencia artificial: se entrega exactamente lo pedido, rápido y sin fallas de seguridad.</p>
+  <div class="cintillo">
+    <span>Guía del método</span>
+    <span>7 de diciembre de 2026</span>
+    <span>Para Claude Code</span>
+  </div>
+</div>
+
+<main>
+
+<section>
+  <h2>1. Qué es Lyra</h2>
+  <p>Lyra es una forma ordenada de pedirle trabajo a la IA (Claude Code). Sirve para código y para configuración: Odoo, Proxmox, Docker, n8n, Cloudflare o un sitio web.</p>
+  <p>La regla es una sola: <strong>todo cambio lleva un contrato, una revisión independiente y una entrega con la documentación al día.</strong></p>
+  <ol class="pasos">
+    <li><span class="num">Paso 1</span><span class="nombre">Contrato</span>Una página que dice qué se pide, qué no se pide, cómo se sabrá que quedó bien y qué riesgos hay.</li>
+    <li><span class="num">Paso 2</span><span class="nombre">Revisión</span>Otro agente, que no programó el cambio, comprueba que se entregó lo pedido y busca fallas de seguridad.</li>
+    <li><span class="num">Paso 3</span><span class="nombre">Entrega</span>Cada criterio con su evidencia, la documentación actualizada y los pendientes anotados.</li>
+  </ol>
+  <div class="callout">
+    <p><strong>Por qué existe.</strong> Nació el 3 de diciembre de 2026 para reemplazar un método anterior que se había vuelto pesado. Las auditorías de esos días mostraron dónde estaba el valor: en un contrato corto, una revisión independiente y listas hechas con errores reales. Lo demás era ritual.</p>
+  </div>
+</section>
+
+<section>
+  <h2>2. No todo cambio pesa igual: los tres niveles</h2>
+  <p>Lyra es proporcional al riesgo. Antes de empezar se decide el nivel del cambio; si hay duda entre dos, se toma el más alto.</p>
+  <div class="tabla">
+  <table>
+    <thead><tr><th>Nivel</th><th>Cuándo</th><th>Qué se exige</th></tr></thead>
+    <tbody>
+      <tr><td><span class="nivel n0">0</span></td><td>Textos, estilos y ajustes menores, sin lógica ni permisos.</td><td>Hacerlo y verificarlo. Sin contrato ni revisión.</td></tr>
+      <tr><td><span class="nivel">1</span></td><td>Una función o una configuración normal.</td><td>Contrato y revisión.</td></tr>
+      <tr><td><span class="nivel n2">2</span></td><td>Toca dinero, datos personales o de salud, permisos y accesos, algo expuesto a internet, secretos, respaldos o producción.</td><td>Contrato con riesgos y revisión con una <strong>prueba de abuso</strong> por cada riesgo.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="nota">Una prueba de abuso es intentar a propósito lo que no debería poder hacerse (por ejemplo, que un usuario sin permiso llame una función) y comprobar que el sistema lo impide.</p>
+</section>
+
+<section>
+  <h2>3. Quién hace qué</h2>
+  <p>Hay tres papeles. Los tres son la misma IA, pero cada uno trabaja por separado y con información distinta.</p>
+  <div class="tabla">
+  <table>
+    <thead><tr><th>Papel</th><th>Qué sabe</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Coordinadora</strong><br>(la conversación contigo)</td><td>Todo lo que hablaste con ella.</td><td>Escribe requerimientos y contratos, decide qué va en paralelo, hace los cambios pequeños, une los resultados y actualiza la documentación. Es la única que toca producción, y solo con tu visto bueno.</td></tr>
+      <tr><td><strong>Desarrollador</strong></td><td>Solo el contrato y las listas de seguridad.</td><td>Programa un contrato, exactamente lo pedido, en su propia copia de trabajo. Verifica cada criterio y devuelve un reporte corto. No despliega.</td></tr>
+      <tr><td><strong>Revisor</strong></td><td>El contrato y los cambios. <strong>No</strong> conoce el razonamiento de quien programó.</td><td>Dictamina <span class="sello pasa">PASA</span> o <span class="sello nopasa">NO PASA</span>. Exige pruebas que puedan fallar y señala lo que sobra y lo que falta. No modifica nada.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout verde">
+    <p><strong>Por qué separados.</strong> Quien programó un cambio tiende a creer que quedó bien. El revisor mira con ojos frescos: solo ve lo que se pidió y lo que se entregó.</p>
+  </div>
+</section>
+
+<section>
+  <h2>4. El recorrido de un cambio</h2>
+  <ol class="recorrido">
+    <li><span class="t">Decidir el nivel</span>Una línea, por ejemplo: «Nivel 2: toca respaldos y producción». Puedes cambiarlo.</li>
+    <li><span class="t">Requerimientos (solo en pedidos grandes)</span>Si pides un sistema o varias funciones, primero se anota cada una en <code>docs/requerimientos.md</code>: qué necesitas, con tus palabras, y cómo se sabrá que quedó. Luego va un contrato por requerimiento.</li>
+    <li><span class="t">Contrato</span>Se escribe, se te muestra y se espera tu visto bueno. Si ya diste todo el detalle y dijiste que se avance, no se espera.</li>
+    <li><span class="t">Programar</span>Los cambios pequeños los hace la coordinadora. Los demás van a un desarrollador por contrato. Solo lo del contrato: nada de mejoras «ya que estoy».</li>
+    <li><span class="t">Revisión independiente</span>Si el revisor dice NO PASA, se corrige solo lo que bloquea y se revisa otra vez. Hay dos vueltas como máximo; si tampoco pasa, se detiene y se te entregan el estado y los bloqueos.</li>
+    <li><span class="t">Entrega</span>El contrato se completa con la evidencia de cada criterio, se actualiza la documentación y recibes un resumen corto: qué quedó, cómo se verificó y qué queda pendiente.</li>
+    <li><span class="t">Producción</span>Lo que toca producción nunca se aplica solo: va un paso a la vez y con tu visto bueno expreso para cada paso. Después de aplicar se comprueba en vivo el caso que debe funcionar.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>5. Qué trae un contrato</h2>
+  <p>Cabe en una página y vive en <code>docs/cambios/AAAA-MM-DD-tema.md</code> del proyecto.</p>
+  <div class="tabla">
+  <table>
+    <thead><tr><th>Sección</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Qué se pide</strong></td><td>De 2 a 4 líneas, con tus palabras.</td></tr>
+      <tr><td><strong>Qué NO se pide</strong></td><td>Lo que podría parecer parte del pedido y queda fuera. Evita que el trabajo crezca solo.</td></tr>
+      <tr><td><strong>Criterios de aceptación</strong></td><td>Cinco como máximo, cada uno verificable: «al hacer X, pasa Y». Se escriben como regla, no como lista de casos.</td></tr>
+      <tr><td><strong>Riesgos</strong> (nivel 2)</td><td>Los riesgos que aplican a este cambio y el caso de abuso que se va a probar para cada uno.</td></tr>
+      <tr><td><strong>Cómo se verifica</strong></td><td>Una prueba por criterio y dónde corre (local, prueba o producción). Incluye el caso válido que debe seguir funcionando. El abuso nunca se prueba contra producción.</td></tr>
+      <tr><td><strong>Fuera del contrato</strong></td><td>Ideas o problemas vistos durante el trabajo. Se anotan y no se implementan.</td></tr>
+      <tr><td><strong>Entrega</strong></td><td>Se llena al final: evidencia por criterio, quién programó, veredicto del revisor, documentación tocada y pendientes.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>6. Las listas de seguridad</h2>
+  <p>El desarrollador las aplica mientras programa y el revisor las usa para buscar fallas. Solo se aplica lo que toca el cambio.</p>
+  <div class="tabla">
+  <table>
+    <thead><tr><th>Lista</th><th>Cubre</th></tr></thead>
+    <tbody>
+      <tr><td><strong>General</strong></td><td>Aplica siempre. Basada en OWASP Top 10 (los diez riesgos de seguridad más comunes en aplicaciones web).</td></tr>
+      <tr><td><strong>Odoo</strong></td><td>Permisos, métodos llamables desde fuera y datos.</td></tr>
+      <tr><td><strong>Infraestructura</strong></td><td>Proxmox, Linux, Docker y respaldos.</td></tr>
+      <tr><td><strong>Web y Cloudflare</strong></td><td>Formularios públicos, validación en el servidor, DNS y caché.</td></tr>
+      <tr><td><strong>n8n y bots</strong></td><td>Flujos, claves y respaldos antes de editar.</td></tr>
+      <tr><td><strong>IA</strong></td><td>Bots y agentes: textos que la IA lee y no son de confianza, y topes de consumo.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p><strong>Cómo crecen.</strong> Cuando el revisor encuentra una falla que no estaba en las listas y que puede repetirse, se agrega una línea a la lista de esa plataforma, con la regla y el porqué. Las listas crecen con errores reales, no con teoría.</p>
+  </div>
+</section>
+
+<section>
+  <h2>7. Cinco reglas que evitan errores comunes</h2>
+  <p>Son cortas y salieron de errores reales. Las dos primeras se aplican al escribir el contrato; las demás, al revisar y al programar.</p>
+  <div class="tabla">
+  <table>
+    <thead><tr><th>Regla</th><th>Qué pide</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Probar también lo que debe funcionar</strong></td><td>Cada cambio prueba el caso válido, no solo el abuso bloqueado, y dice dónde corrió la prueba. Después de aplicar se comprueba en vivo; lo que solo se probó en local se anota «no verificado en vivo».</td><td>Un control que bloquea a todos también supera las pruebas de abuso, pero deja sin servicio a quien sí tiene permiso.</td></tr>
+      <tr><td><strong>2. Criterios como regla, no como lista</strong></td><td>«Se rechaza todo campo fuera de la lista permitida», no «se rechazan rol y estado». Con números: «no más de N».</td><td>Una lista de casos envejece: aparece un caso nuevo y nadie la actualiza.</td></tr>
+      <tr><td><strong>3. La prueba debe poder fallar</strong></td><td>El revisor no acepta una prueba vacía, saltada o que pasaría igual sin el cambio. Debe fallar antes del cambio y pasar después.</td><td>Una prueba que nunca falla no demuestra nada.</td></tr>
+      <tr><td><strong>4. Lo pedido y no cubierto es una falta</strong></td><td>El revisor compara en las dos direcciones: lo que el cambio trae y nadie pidió es «Fuera de alcance»; lo que se pidió y ningún criterio cubre es «Falta», aunque todos los criterios pasen.</td><td>Si el contrato olvida parte del pedido, se entrega de menos sin que nadie lo note.</td></tr>
+      <tr><td><strong>5. Git seguro</strong></td><td>El desarrollador guarda solo sus archivos y no usa comandos que descartan cambios (<code>reset --hard</code>, <code>clean</code>, <code>stash</code>). Cada uno trabaja en su copia; si la herramienta no la crea, la crea la coordinadora. Al revisor se le muestran también los archivos nuevos.</td><td>En una carpeta compartida esos comandos borran trabajo ajeno sin vuelta atrás.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>8. Trabajo en paralelo y producción</h2>
+  <div class="dos">
+    <div class="tarjeta">
+      <h3>En paralelo</h3>
+      <ul>
+        <li>Solo requerimientos independientes: que no toquen los mismos archivos ni dependan uno del otro.</li>
+        <li>Cada desarrollador en su propia copia de trabajo.</li>
+        <li>Tres agentes a la vez como máximo, contando revisores.</li>
+        <li>Al final se unen los resultados y se verifica el conjunto.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3>De uno en uno</h3>
+      <ul>
+        <li>Todo lo que toca producción.</li>
+        <li>Cada paso con tu visto bueno.</li>
+        <li>La configuración hecha a mano se anota en el contrato: qué se cambió y dónde.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>9. La documentación que queda en cada proyecto</h2>
+  <div class="tabla">
+  <table>
+    <thead><tr><th>Archivo</th><th>Qué guarda</th></tr></thead>
+    <tbody>
+      <tr><td><code>docs/README.md</code></td><td>Cómo está el sistema <strong>hoy</strong>: qué es, cómo está armado, configuración, uso, operación, seguridad, pendientes e historial. Se reescribe lo que cambió; no se van agregando capas.</td></tr>
+      <tr><td><code>docs/requerimientos.md</code></td><td>Qué se pidió y en qué estado está. Lo que sugiere la IA va aparte, como propuesta, y no se hace hasta que lo apruebes.</td></tr>
+      <tr><td><code>docs/cambios/</code></td><td>Un contrato por cambio, con su entrega. Es la historia.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>La sección <strong>Seguridad</strong> del README lista los controles que existen. Es la línea base: el revisor comprueba que ningún cambio la debilite.</p>
+</section>
+
+<section>
+  <h2>10. Un ejemplo real: alertas por Teams</h2>
+  <p>Cambio hecho el 5 de diciembre de 2026 en una infraestructura en producción.</p>
+  <ol class="recorrido">
+    <li><span class="t">Pedido</span>«De momento activa las alertas como tenemos en el dashboard de Red, para que las mande por Teams.»</li>
+    <li><span class="t">Nivel 2</span>Toca producción: el agente de alertas y el dashboard.</li>
+    <li><span class="t">Contrato</span>Cinco criterios y seis riesgos, cada uno con su caso de abuso. También dejó escrito lo que no se pedía: no cambiar el WhatsApp ni el ticket de Odoo.</li>
+    <li><span class="t">Programar</span>Dos desarrolladores a la vez, uno para el agente y otro para el dashboard, cada uno en su copia. Pruebas sin tocar producción: 26 comprobaciones en el agente y 48 de 48 en el dashboard.</li>
+    <li><span class="t">Revisión</span><span class="sello pasa">PASA</span> las dos piezas en la primera vuelta. Los hallazgos menores se corrigieron antes de entregar.</li>
+    <li><span class="t">Producción</span>Desplegado a las 21:45 con visto bueno, un paso a la vez, con respaldo y vuelta atrás preparados.</li>
+    <li><span class="t">Comprobación</span>El 6 de diciembre a las 00:30 llegó a Teams la primera alerta real.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>11. Lo que Lyra no hace</h2>
+  <ul>
+    <li>No vigila cada comando ni usa programas que se ejecutan solos en segundo plano.</li>
+    <li>No genera archivos de estado, paneles ni rituales de inicio.</li>
+    <li>No pide aprobar cada paso: pide el visto bueno del contrato y de cada paso en producción.</li>
+    <li>No convierte un pedido en un proyecto.</li>
+    <li>No crece sin control: todo el método debe caber en menos de 600 líneas. Si algo no cabe, se queda fuera.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>12. Cómo se usa</h2>
+  <p>En Claude Code, escribir el comando seguido del pedido:</p>
+  <p><code>/lyra &lt;qué hay que hacer&gt;</code></p>
+  <p>También funciona pedirlo con palabras: «hazlo con Lyra».</p>
+  <div class="callout verde">
+    <p><strong>En una frase.</strong> El contrato guarda el acuerdo, el revisor confirma que se cumplió y <code>docs/README.md</code> guarda cómo está el sistema hoy.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div>Lyra · método liviano para trabajar con IA</div>
+  <div>Guía del método · diciembre de 2026</div>
+</footer>
+
+</div>
+</body>
+</html>

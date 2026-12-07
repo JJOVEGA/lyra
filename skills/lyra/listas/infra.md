@@ -12,6 +12,8 @@
 - **CT/VM con DHCP y DNS propio:** el cliente DHCP reescribe `resolv.conf` en cada renovación y pisa el
   `nameserver` de Proxmox. Fijarlo en el cliente DHCP (y reiniciarlo) y verificar el DNS **después de una
   renovación**, no solo al instalar. *(Un CT aislado quedó sin DNS ni parches a los 15 min.)*
+- **CT aislado:** `ipfilter: 1` (con `ipfilter-net0` si usa DHCP) contra suplantación ARP/IP, y bloquear también
+  IPv6 local (`fe80::/10`, `fc00::/7`): las reglas IPv4 no lo cubren.
 
 ## Respaldos
 - **Respaldos con datos sensibles se cifran antes de salir del servidor**, OneDrive incluido;

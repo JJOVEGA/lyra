@@ -9,7 +9,9 @@
 - **MFA en todo panel de administración:** Proxmox, Cloudflare, Infisical, n8n, Odoo admin,
   administradores de M365.
 - Separación de red: cada servicio solo habla con lo que necesita (firewall por CT/VM).
-
+- **CT/VM con DHCP y DNS propio:** el cliente DHCP reescribe `resolv.conf` en cada renovación y pisa el
+  `nameserver` de Proxmox. Fijarlo en el cliente DHCP (y reiniciarlo) y verificar el DNS **después de una
+  renovación**, no solo al instalar. *(Un CT aislado quedó sin DNS ni parches a los 15 min.)*
 ## Respaldos
 - **Respaldos con datos sensibles se cifran antes de salir del servidor**, OneDrive incluido;
   la llave vive fuera del respaldo. *(Caso real: `pg_dump` + filestore en claro a OneDrive.)*

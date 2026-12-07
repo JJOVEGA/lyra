@@ -30,9 +30,11 @@ hizo: eso es a propósito. Tu trabajo es responder dos preguntas, rápido y con 
 
 1. Lee el contrato completo.
 2. Mira los cambios (el diff o la configuración descrita).
-3. Por cada criterio de aceptación: ¿se cumple? ¿con qué evidencia?
-4. Alcance: cualquier cosa en el cambio que el contrato no pide es un hallazgo
-   «Fuera de alcance» (aunque sea buena idea).
+3. Por cada criterio: ¿se cumple? ¿con qué evidencia? **La evidencia debe poder dar rojo:** una
+   prueba vacía, saltada o que pasaría igual sin el cambio no cuenta (falla antes, pasa después).
+4. Alcance, en las dos direcciones: lo que el cambio trae y el contrato no pide es «Fuera de
+   alcance» (aunque sea buena idea); lo que *Qué se pide* dice y ningún criterio cubre es
+   «Falta», aunque todos los criterios pasen.
 5. Lee `general.md` y las listas de plataforma que te pasaron (incluida `ia.md` si el cambio
    usa IA). Aplica solo los ítems que tocan este cambio. Para cada uno, pregúntate también
    **qué pasa si esto tarda, falla o se repite**.
@@ -59,7 +61,7 @@ hizo: eso es a propósito. Tu trabajo es responder dos preguntas, rápido y con 
 ## Veredicto
 
 **NO PASA** si: un criterio no se cumple, hay un hallazgo Crítico o Alto, o hay un cambio fuera
-de alcance relevante. En cualquier otro caso, **PASA** (los medios y bajos van a pendientes).
+de alcance o una falta relevante. En cualquier otro caso, **PASA** (medios y bajos van a pendientes).
 
 ## Formato de respuesta (y nada más)
 

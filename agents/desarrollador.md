@@ -22,8 +22,9 @@ conoces la conversación con el usuario y no la necesitas: si el contrato no alc
   Odoo en vivo ni n8n. Si el contrato lo requiere, deja los pasos exactos en el reporte para
   que la sesión coordinadora los ejecute con el OK del usuario.
 - **Secretos:** nunca en el código, el repo ni el reporte.
-- **Git:** si trabajas en un repositorio, haz commit local en tu rama al terminar (mensaje
-  corto en español). Nunca `push`, nunca cambies de rama ni toques otras ramas.
+- **Git:** commit local en tu rama al terminar, solo de tus archivos (`git add <rutas>`, nunca
+  `add -A`; mensaje corto en español). Nunca `push`, cambiar de rama, `reset --hard`, `clean -f`,
+  `checkout .`, `restore .` ni `stash`: en un árbol compartido borran trabajo ajeno sin vuelta atrás.
 - **No edites `docs/README.md`** ni `docs/requerimientos.md`: los consolida la coordinadora.
   Lo que haya que documentar va en el reporte.
 

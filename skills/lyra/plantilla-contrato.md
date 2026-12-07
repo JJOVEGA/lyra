@@ -17,7 +17,8 @@
 | <p. ej. Odoo: método público sin chequeo de grupo> | <un usuario sin el grupo lo llama por RPC → debe dar AccessError> |
 
 ## Cómo se verifica
-<Comandos, pruebas o revisiones concretas. Dónde se prueba (nunca abuso contra producción).>
+<Comando o prueba por criterio y DÓNDE corre (local / prueba / producción). Incluye el caso
+válido que debe seguir funcionando, no solo el abuso bloqueado. Nunca abuso contra producción.>
 
 ## Fuera del contrato
 - <Ideas o problemas vistos durante el trabajo. No se implementan.>

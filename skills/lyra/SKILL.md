@@ -47,6 +47,8 @@ Un pedido puntual sobre un sistema que ya existe no necesita este paso: va direc
 3. **Máximo una página.** Hasta 5 criterios de aceptación, cada uno verificable.
    En nivel 2, la sección *Riesgos* nombra los ítems de las listas que aplican a ESTE cambio
    (no todos) y, para cada uno, el caso de abuso que se va a probar.
+   Cada criterio o control es una **regla, no una lista de casos** («se rechaza todo campo fuera
+   de la lista blanca», no «se rechazan rol y estado»): la lista envejece. Con números, «no más de N».
 4. Muéstralo y espera el OK del usuario en un solo mensaje. Si el usuario ya dio todo el
    detalle y dijo que avances, no esperes.
 
@@ -61,7 +63,8 @@ contexto, **no programa los cambios grandes**:
   acotado). Delegarlo cuesta más que hacerlo.
 - **Lo delega:** todo lo demás, a un agente `lyra:desarrollador` por contrato. Le pasas solo
   la ruta del contrato y las rutas absolutas de las listas; el contrato es su única
-  instrucción. Si el proyecto es un repositorio git, lánzalo con `isolation: "worktree"`.
+  instrucción. Si el proyecto es un repositorio git, lánzalo con `isolation: "worktree"`; si la
+  sesión no corre dentro del repo, créalo tú (`git worktree add <ruta> -b <rama>`) y pásale la ruta.
 - Del reporte del desarrollador guarda solo lo necesario; no leas sus diffs completos.
 - Si vuelve **DETENIDO**, lleva su pregunta al usuario y respóndele al mismo agente
   (`SendMessage`), que conserva su contexto.
@@ -103,8 +106,8 @@ Lanza el agente `lyra:revisor` con:
 - la ruta del contrato;
 - si lo hizo un desarrollador: la ruta de su worktree o su rama, y la sección
   *Para la documentación* de su reporte;
-- cómo ver los cambios (`git diff <base>`, lista de archivos, o la descripción de la
-  configuración cambiada y cómo inspeccionarla);
+- cómo ver los cambios (`git diff <base>` y `git status --short` para los archivos nuevos, la
+  lista de archivos, o la descripción de la configuración cambiada y cómo inspeccionarla);
 - las rutas absolutas de las listas que aplican (esta carpeta + `listas/...`).
 
 **No le pases tu razonamiento ni tu opinión del código**: debe mirar con ojos frescos.
@@ -132,6 +135,8 @@ Los hallazgos medios y bajos no bloquean: van a *Pendientes*.
 4. Resume al usuario en pocas líneas: qué quedó, cómo se verificó y qué queda pendiente.
 5. **Nivel 2 que toca producción:** no despliegues ni apliques en producción sin el OK
    explícito del usuario para ese paso.
+6. Tras aplicar, comprueba **en vivo el caso que debe funcionar** (acción real e inocua) y
+   anótalo en *Entrega*; lo probado solo en local se escribe «no verificado en vivo».
 
 ## Documentación
 

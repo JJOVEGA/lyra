@@ -1,0 +1,8 @@
+{
+  "name": "lyra",
+  "description": "Flujo liviano para desarrollar con IA: contrato corto, entrega exacta (ni más ni menos) y revisión independiente de seguridad. Sin hooks.",
+  "version": "0.1.0",
+  "author": {
+    "name": "SysVega"
+  }
+}

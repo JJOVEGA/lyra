@@ -1,0 +1,18 @@
+{
+  "name": "lyra",
+  "owner": {
+    "name": "SysVega"
+  },
+  "metadata": {
+    "description": "Marketplace de Lyra (SysVega).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "lyra",
+      "source": "./",
+      "description": "Contrato corto, entrega exacta y revisión independiente de seguridad. Sin hooks.",
+      "version": "0.1.0"
+    }
+  ]
+}
